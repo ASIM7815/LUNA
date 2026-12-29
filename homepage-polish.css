@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap');
+/*
+ * Homepage redesign (v2) — UI UX Pro Max design-system application
+ * Pattern: Hero -> social proof (logo bar) -> departments/news -> video -> why-choose -> footer
+ * Style: Editorial-sans. Serif display headings (Fraunces) + Poppins body.
+ * Colours: Coolors palette "Fiery Ocean" (modern look, reselected) —
+ *   https://coolors.co/palette/ef476f-ffd166-06d6a0-118ab2-073b4c
+ *   #073B4C deep sea-blue (navbar/footer/headings) · #118AB2 NCS Blue (secondary)
+ *   #FFD166 yellow (accent) · #06D6A0 Caribbean Green · #EF476F Paradise Pink (CTA pop)
+ *   Paper/line/muted below are tints/shades derived from the palette for AA text contrast.
+ * Anti-patterns avoided: no purple/pink gradients, no glassmorphism, no emoji icons.
+ * Images, section order, links and the YouTube video block are unchanged.
+ * Loaded after the React bundle CSS. Navbar/footer colours apply to every
+ * page; homepage sections below are scoped to the home route only.
+ */
+/* Palette tokens are global: navbar/footer design below applies to EVERY page.
+   Homepage-only sections further down remain scoped to html.is-home-route. */
+:root {
+  --ink: #073b4c; --teal: #118ab2; --amber: #ffd166; --amber-dark: #7a5700;
+  --sandy: #06d6a0; --cta: #ef476f;
+  --paper: #faf3e7; --surface: #ffffff; --line: #dde5e3; --text: #073b4c; --muted: #4a6b7a;
+}
+html.is-home-route {
+  scrollbar-width: thin; scrollbar-color: var(--teal) var(--paper);
+}
+html.is-home-route ::-webkit-scrollbar { width: 10px; }
+html.is-home-route ::-webkit-scrollbar-track { background: var(--paper); }
+html.is-home-route ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 8px; }
+html.is-home-route ::selection { background: var(--amber); color: var(--ink); }
+html.is-home-route body { font-family: 'Poppins', system-ui, sans-serif; color: var(--text); }
+html.is-home-route #root { background: var(--paper); }
+html.is-home-route .site-heading h2, html.is-home-route .site-heading h4 {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 600; color: var(--ink); letter-spacing: .2px;
+}
+html.is-home-route .site-heading h2:before { background: var(--cta); }
+/* NOTE: no overflow-x:hidden/clip on html/body/#root — it breaks Lenis smooth scroll + sticky nav. */
+
+/* ---------- Top bar (navy -> deep teal-ink) ---------- */
+.header-top { background: var(--ink); padding: 8px 16px; }
+.header-top .header_left ul,
+.header-top .header_right ul { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+.header-top .header_right ul { justify-content: flex-end; }
+.header-top .header_ul li { line-height: 1.5; }
+.header-top .header_ul li img { height: 34px; width: auto; max-width: 92px; object-fit: contain; vertical-align: middle; }
+/* IEEE only: same height as other logos so its white background aligns — not enlarged */
+.header-top .header_ul li img[src*="IEEE"] { height: 34px; max-width: none; }
+.header-top .header_ul a { font-size: 13px; line-height: 1.6; }
+.header-top .header_ul a:hover { color: var(--amber); }
+@media (min-width: 1200px) {
+  .header-top .col-xl-5 { flex: 0 0 38%; max-width: 38%; }
+  .header-top .col-xl-4 { flex: 0 0 34%; max-width: 34%; }
+  .header-top .header_ul li img { height: 30px; max-width: 78px; }
+  .header-top .header_ul li img[src*="IEEE"] { height: 30px; max-width: none; }
+}
+@media (max-width: 767px) {
+  .header-top { padding: 8px 12px; }
+  .header-top .header_left ul,
+  .header-top .header_right ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .header-top .header_ul::-webkit-scrollbar { display: none; }
+  .header-top .header_ul li { flex: 0 0 auto; }
+  .header-top .header_ul a { white-space: nowrap; }
+}
+
+/* ---------- Main nav ---------- */
+.navbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.navbar-brand img { max-height: 64px; width: auto; }
+.navbar-nav .nav-link { color: var(--ink); font-weight: 500; position: relative; }
+.navbar-nav .nav-link:after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 3px;
+  background: var(--cta); transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+.navbar-nav .nav-link:hover:after,
+.navbar-nav .nav-link:focus-visible:after { transform: scaleX(1); }
+@media (max-width: 991px) { .navbar-nav .nav-link { padding: 10px 12px; } }
+
+/* ---------- Hero: whole poster visible on teal-ink ---------- */
+html.is-home-route .main-carousel, html.is-home-route .main-carousel .carousel-item { background: var(--ink); }
+html.is-home-route .main-carousel .carousel-item img {
+  width: 100% !important; height: clamp(300px, 58vh, 600px) !important;
+  object-fit: contain !important; background: var(--ink);
+}
+html.is-home-route .main-carousel .carousel-control-prev,
+html.is-home-route .main-carousel .carousel-control-next {
+  width: 44px; height: 44px; border-radius: 50%; opacity: 1;
+  background: rgba(7, 59, 76, .55); border: 1px solid rgba(255, 255, 255, .35);
+  transition: background-color .25s ease;
+}
+html.is-home-route .main-carousel .carousel-control-prev:hover,
+html.is-home-route .main-carousel .carousel-control-next:hover { background: var(--amber); }
+html.is-home-route .main-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+html.is-home-route .main-carousel .carousel-control-next:hover .carousel-control-next-icon { filter: invert(1); }
+html.is-home-route .main-carousel .carousel-indicators { bottom: 10px; }
+html.is-home-route .main-carousel .carousel-indicators [data-bs-target] { background: #fff; opacity: .55; }
+html.is-home-route .main-carousel .carousel-indicators .active { background: var(--cta); opacity: 1; }
+
+/* ---------- Partner logo bar (same images) ---------- */
+html.is-home-route .mar {
+  background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 16px 20px; overflow: hidden; margin-top: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+html.is-home-route .mar img {
+  height: 46px !important; width: auto !important; max-width: 170px; object-fit: contain;
+  margin: 0 26px !important; opacity: .92; transition: opacity .25s ease;
+}
+html.is-home-route .mar img:hover { opacity: 1; }
+
+/* ---------- Trust row (same icons/text) ---------- */
+html.is-home-route section.brand { background: var(--paper); padding: 18px 20px; }
+html.is-home-route section.brand .row { align-items: center; row-gap: 12px; }
+html.is-home-route section.brand .content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+html.is-home-route section.brand .content img { width: 38px; height: 38px; object-fit: contain; flex: 0 0 auto; display: block; margin: 0 auto; }
+html.is-home-route section.brand .content > div { width: 100%; text-align: center; }
+html.is-home-route section.brand h3 { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink); margin: 0; font-family: 'Poppins', sans-serif; text-align: center; }
+
+/* ---------- News / Useful Links / Highlights as cards ---------- */
+html.is-home-route section.nur { background: var(--paper); padding: 40px 0 16px; }
+html.is-home-route section.nur .row { align-items: stretch; }
+html.is-home-route section.nur .col-md-4 { display: flex; flex-direction: column; }
+html.is-home-route section.nur section.news,
+html.is-home-route section.nur section.useful,
+html.is-home-route section.nur section.recents {
+  flex: 1 1 auto; display: flex; flex-direction: column; height: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+}
+html.is-home-route section.nur .site-heading { margin-bottom: 16px; }
+html.is-home-route section.nur .site-heading h4 { font-size: clamp(21px, 2.2vw, 25px); margin: 0; display: inline-block; border-bottom: 3px solid var(--sandy); padding-bottom: 8px; }
+html.is-home-route section.nur img { max-width: 100%; height: auto; }
+html.is-home-route .news img {
+  width: 100%; max-height: 320px; object-fit: contain; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px;
+}
+html.is-home-route .useful .section-content {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  padding: 13px 15px; margin-bottom: 12px; transition: border-color .25s ease, transform .25s ease;
+}
+html.is-home-route .useful .section-content:hover { border-color: var(--teal); transform: translateY(-2px); }
+html.is-home-route .recents .carousel { background: var(--ink); border-radius: 12px; overflow: hidden; }
+html.is-home-route .recents .carousel-item img {
+  width: 100% !important; height: auto !important; max-height: 320px; object-fit: contain !important;
+}
+html.is-home-route section.nur a.stick-bottom {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+  font-weight: 600; color: var(--teal); text-underline-offset: 3px;
+}
+html.is-home-route section.nur a.stick-bottom:hover { color: var(--amber-dark); }
+html.is-home-route section.nur a.stick-bottom i { color: var(--amber-dark); }
+
+/* ---------- Free to be! + YouTube video block (preserved, recoloured) ---------- */
+html.is-home-route .site-heading.text-center.pt-90 { padding-top: 64px; }
+html.is-home-route .site-heading.text-center.pt-90 h2 { font-size: clamp(34px, 5vw, 54px); }
+html.is-home-route .about_area_2 {
+  margin: 0 clamp(12px, 3vw, 40px); border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--ink);
+}
+html.is-home-route .about_video:before { background-color: rgba(7, 59, 76, .45); }
+html.is-home-route .about_video .video_play {
+  background-color: var(--amber); color: var(--ink); height: 80px; width: 80px; line-height: 80px;
+}
+html.is-home-route .about_video .video_play:before { background-color: var(--amber); }
+html.is-home-route .about_video .video_play:hover { color: var(--ink); }
+html.is-home-route .single_about_2:nth-child(odd) { background-color: var(--teal); }
+html.is-home-route .single_about_2:nth-child(2n+2) { background-color: var(--amber); }
+html.is-home-route .single_about_2:nth-child(2n+2) .title a,
+html.is-home-route .single_about_2:nth-child(2n+2) p { color: var(--ink); }
+html.is-home-route .single_about_2:nth-child(2n+2) .main-btn { border-color: var(--ink); color: var(--ink); }
+html.is-home-route .single_about_2:nth-child(2n+2) .main-btn:hover { background: var(--ink); color: #fff; }
+html.is-home-route .about_area_2 img { max-width: 100%; height: auto; }
+
+/* ---------- Why Choose Us cards ---------- */
+html.is-home-route .why_choose_area { background: var(--paper); padding-top: 72px; padding-bottom: 72px !important; overflow: hidden; isolation: isolate; }
+/* Students photo ("Campus-Pic.webp") sits behind cards at right — keep it visible above section bg */
+html.is-home-route .why_choose_image { position: absolute; right: -35px; top: 0; height: 100%; z-index: 0; }
+/* Photo centred, then nudged a little down (per feedback) */
+html.is-home-route .why_choose_image .image { display: flex; align-items: center; height: 100%; padding-top: 110px; box-sizing: border-box; }
+html.is-home-route .why_choose_image .image img { max-height: 100%; }
+html.is-home-route .why_choose_area > .container { position: relative; z-index: 1; }
+html.is-home-route .why_choose_area .site-heading h2 { font-size: clamp(30px, 4vw, 44px); }
+html.is-home-route .single_choose {
+  height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px; transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+html.is-home-route .single_choose:hover {
+  border-color: var(--teal); transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(7, 59, 76, .10);
+}
+html.is-home-route .single_choose .title a { color: var(--ink); }
+html.is-home-route .single_choose .read-more-container { color: var(--muted); }
+html.is-home-route .single_choose a.read-more-link, html.is-home-route .single_choose .readMoreText { color: var(--amber-dark); font-weight: 600; }
+
+/* ---------- Footer (teal-ink) ---------- */
+.footer-top, .footer-copyright { background: var(--ink); }
+.footer-top { padding-top: 52px; padding-bottom: 10px; }
+.footer-title h6 { border-bottom: 2px solid var(--amber); padding-bottom: 14px; font-family: 'Poppins', sans-serif; font-weight: 600; }
+.footer-address p { color: #dce8ec; }
+.footer-top a { color: #dce8ec; }
+.footer-top a:hover { color: var(--amber); }
+.footer-copyright { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.footer-copyright .copyright p { margin-bottom: 0; color: #dce8ec; }
+@media (max-width: 767px) {
+  .footer-top .footer-title,
+  .footer-copyright .copyright { text-align: center; }
+  .footer-copyright ul { justify-content: center; }
+}
+
+/* ---------- Scroll reveal states (GSAP sets inline styles; IO fallback uses .is-visible) ---------- */
+html.uiux-home-polish .uiux-reveal { opacity: 0; transform: translateY(18px); }
+html.uiux-home-polish .uiux-reveal.is-visible { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+
+html.is-home-route a:focus-visible, html.is-home-route button:focus-visible {
+  outline: 3px solid var(--amber-dark); outline-offset: 2px;
+}
+@media (max-width: 575px) {
+  /* Natural aspect on phones: full poster width, never squeezed or cropped */
+  html.is-home-route .main-carousel .carousel-item img { height: auto !important; max-height: 72vh; }
+  html.is-home-route .recents .carousel-item img { max-height: 260px; }
+  html.is-home-route .mar { padding: 12px 8px; }
+  html.is-home-route .mar img { height: 38px !important; margin: 0 16px !important; }
+  html.is-home-route section.nur { padding-top: 28px; }
+  html.is-home-route section.nur .col-md-4 { margin-bottom: 20px; }
+  html.is-home-route .site-heading.text-center.pt-90 { padding-top: 44px; }
+  html.is-home-route .about_video .video_play { height: 64px; width: 64px; line-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.uiux-home-polish .uiux-reveal { opacity: 1; transform: none; transition: none; }
+  html.is-home-route .single_choose, html.is-home-route .useful .section-content,
+  .navbar-nav .nav-link:after { transition: none; }
+}

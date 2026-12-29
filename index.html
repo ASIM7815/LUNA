@@ -1014,6 +1014,8 @@
             font-weight: 700 !important;
         }
     </style>
+    <!-- Homepage UI/UX polish: loaded last, scoped to home route in homepage-polish.css -->
+    <link href="./homepage-polish.css" rel="stylesheet">
 </head>
 
 <body>
@@ -1026,6 +1028,12 @@
 
     <!-- Exam Branch Content Updater -->
     <script defer="defer" src="./exam-branch-updater.js"></script>
+    <!-- Homepage redesign motion: GSAP + ScrollTrigger reveals on NATIVE scroll.
+         (Lenis removed: its smoothing fought this heavy page's carousels/images and felt stuck.) -->
+    <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Homepage UI/UX polish + GSAP animation (scroll reveal + footer year) -->
+    <script defer="defer" src="./homepage-polish.js"></script>
 </body>
 
 </html>
