@@ -204,6 +204,83 @@ html.is-home-route .single_choose a.read-more-link, html.is-home-route .single_c
   .footer-copyright ul { justify-content: center; }
 }
 
+/* ---------- Newsletter standalone pages: redesigned to match homepage exactly ---------- */
+footer { background: var(--ink); }
+.newsletter-footer { background: var(--ink); }
+/* newsletter.html forces old navy nav links with !important — override it */
+.navbar-light .navbar-nav .nav-link { color: var(--ink) !important; }
+.navbar-light .navbar-nav .nav-link:hover { color: var(--teal) !important; }
+/* Newsletter header-top: undo their inline flex/gap/margin overrides so logo
+   strip + link rows match the homepage bundle layout exactly (single tight
+   logo strip, continuous 13px link flow, same pipe spacing). */
+.header-top .header_left { display: block; }
+.header-top .header_ul { display: block; gap: 0 !important; }
+.header-top .header_ul li { margin-right: 0 !important; }
+.header-top .header_left:not(.copyright) .header_ul { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 !important; }
+.header-top .header_left:not(.copyright) .header_ul li { flex: 0 0 auto; margin: 0 !important; line-height: 1; }
+.header-top .header_left.copyright.social .header_ul li a,
+.header-top .header_right.copyright.social .header_ul li a { font-size: 13px !important; margin-left: 10px !important; margin-right: 0 !important; padding-left: 10px !important; }
+@media (min-width: 768px) {
+  .header-top .col-xl-4 .header_left.copyright.social { display: inline; }
+  .header-top .col-xl-4 .header_left.copyright.social .header_ul { display: inline; font-size: 0; }
+}
+/* Newsletter inline grid uses 15px gutters; homepage (Bootstrap) uses 6px — match it */
+.container-fluid { padding-left: 6px; padding-right: 6px; }
+.row { margin-left: -6px; margin-right: -6px; }
+[class^="col-"] { padding-left: 6px; padding-right: 6px; }
+@media (max-width: 767px) {
+  .header-top .header_ul { display: flex !important; }
+}
+.navbar { box-shadow: none; }
+.navbar-brand img { max-height: 64px; }
+/* newsletter.html footer columns are fixed 25% at all widths — restore homepage stacking */
+@media (max-width: 991.98px) { .col-lg-3 { flex: 0 0 50%; max-width: 50%; } }
+@media (max-width: 767.98px) { .col-lg-3 { flex: 0 0 100%; max-width: 100%; } }
+
+body { font-family: 'Poppins', system-ui, sans-serif !important; background: var(--paper); color: var(--text); }
+/* Heroes: solid ink like homepage hero frame */
+.nwl-hero, .dnl-hero { background: var(--ink) !important; }
+.nwl-hero::before, .dnl-hero::after { display: none; }
+.nwl-hero h1, .dnl-hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+.nwl-label, .dnl-hero-badge { border-color: rgba(255, 209, 102, .45); color: var(--amber); }
+/* Page bodies/cards: paper bg + white cards like homepage sections */
+.nwl-cards, .dnl-body { background: var(--paper); }
+.nwl-sep { color: var(--ink); }
+.nwl-sep::before, .nwl-sep::after { background: var(--line); }
+.nwl-card, .dnl-main-card, .dnl-info-card { border: 1px solid var(--line); box-shadow: none; }
+.nwl-card:hover { border-color: var(--teal); box-shadow: 0 14px 30px rgba(7, 59, 76, .10); }
+.nwl-card h2, .dnl-card-body h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; color: var(--ink); }
+.nwl-card p, .dnl-card-body p { color: var(--muted); }
+.nwl-divider { background: var(--line); }
+.nwl-meta span { background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+.nwl-icon.cse { background: var(--teal); }
+.nwl-icon.it { background: #0aa57e; }
+.nwl-icon.aids { background: var(--cta); }
+.nwl-dept.cse { color: #0b6e8f; }
+.nwl-dept.it { color: #0a7a5c; }
+.nwl-dept.aids { color: #b81f4d; }
+.nwl-btn.cse { background: var(--teal); }
+.nwl-btn.it { background: #0aa57e; }
+.nwl-btn.aids { background: var(--cta); }
+.nwl-btn:hover { opacity: 1; background: var(--ink); }
+.nwl-foot { background: var(--ink); color: #dce8ec; }
+.nwl-foot a { color: var(--amber); }
+/* Department detail pages */
+.dnl-card-header { background: var(--ink) !important; }
+.dnl-year-pill { color: var(--ink) !important; }
+.dnl-highlights li { background: var(--paper) !important; }
+.dnl-highlights li i { color: var(--cta) !important; }
+.dnl-highlights-title { color: var(--ink) !important; border-bottom-color: var(--line); }
+.dnl-cta-btn { background: var(--cta) !important; box-shadow: 0 6px 20px rgba(239, 71, 111, .30) !important; }
+.dnl-cta-btn:hover { background: var(--ink) !important; }
+.dnl-info-card-head { background: var(--ink) !important; }
+.dnl-dept-card { background: var(--ink) !important; }
+.dnl-back { color: var(--ink) !important; }
+.dnl-back:hover { color: var(--cta) !important; }
+.dnl-archive-card { border-color: var(--line) !important; }
+.dnl-archive-header { background: var(--teal) !important; }
+.nwl-page-footer-note { color: var(--muted); }
+
 /* ---------- Scroll reveal states (GSAP sets inline styles; IO fallback uses .is-visible) ---------- */
 html.uiux-home-polish .uiux-reveal { opacity: 0; transform: translateY(18px); }
 html.uiux-home-polish .uiux-reveal.is-visible { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }

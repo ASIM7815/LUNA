@@ -123,9 +123,25 @@
     timer = setTimeout(function () { apply(false); }, 400);
   }
 
+  // "Free to be!" play button is <a href="#play"> — with hash routing that
+  // changes the route to /play, which unmounts/hides the homepage slider.
+  // Prevent the hash navigation (in capture phase, without stopping the
+  // click) so the video modal still opens but the route stays home.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a.video_play, a[href="#play"]');
+    if (link) event.preventDefault();
+  }, true);
+
   apply(false);
   document.addEventListener('DOMContentLoaded', function () { apply(false); });
-  window.addEventListener('hashchange', function () { apply(true); });
+  window.addEventListener('hashchange', function () {
+    if (window.location.hash === '#play') {
+      // Defensive: never let the play anchor change the route.
+      window.history.replaceState(null, '', '#/');
+      return;
+    }
+    apply(true);
+  });
   window.addEventListener('load', function () {
     if (hasGSAP()) window.ScrollTrigger.refresh();
   });
